@@ -1,0 +1,40 @@
+PROYECTO FINAL - MICROECONOMIA II (2026-II)
+Universidad Nacional de Colombia - Facultad de Ciencias Economicas
+Grupo 10: Mateo Welmman Garcia, Angel Ricardo Castellanos Ovalle, Javier Santiago Bernal
+Caso de estudio: Fenomeno de El Nino (2023-2024) en Colombia mediante un modelo EGC
+
+1. REQUISITOS
+- Python 3.9 o superior (ejecutado en Positron).
+- Paquetes: numpy, scipy, pandas, matplotlib, openpyxl.
+  Instalacion rapida: pip install numpy scipy pandas matplotlib openpyxl
+
+2. ESTRUCTURA DE LA CARPETA
+- datos/
+    * dane_mcs2015/matriz_contabilidad-2015.xlsx  (MCS 2015, DANE)
+    * dane_mcs2021/anex-MCS-2021.xlsx             (MCS 2021, DANE)
+    * dane_pib/anex-ProduccionConstantes-IIItrim2026.xlsx (PIB trimestral, DANE)
+    * ipc_2022_2024_mensual.xlsx                  (IPC mensual Alimentos y Electricidad, DANE)
+- semana13_egc/
+    * 01_mcs_dane.py
+    * 02_modelo_egc.py
+    * 03_que_paso.py
+- figuras/ (carpeta donde se guardan automaticamente las graficas en PNG)
+
+3. ORDEN DE EJECUCION
+Abra esta carpeta raiz en Positron (File -> Open Folder) y ejecute los scripts en el siguiente orden:
+
+  Paso 1: semana13_egc/01_mcs_dane.py
+  Lee las MCS 2015 y 2021 del DANE, separa el sector Electricidad (codigos 058; 059; 060)
+  para construir una MCS balanceada de 5 sectores (AGRO, MIN, IND, ELEC, SERV) y guarda
+  datos/mcs_agregada_2015.csv y datos/mcs_agregada_2021.csv.
+
+  Paso 2: semana13_egc/02_modelo_egc.py
+  Calibra el modelo EGC con la MCS 2021, simula el choque de productividad de El Nino
+  bajo dos supuestos (AGRO transable y AGRO no transable), corre la tabla de sensibilidad
+  y guarda los resultados en datos/resultado_nino_*.csv, datos/resumen_nino_*.csv y
+  datos/sensibilidad_nino.csv.
+
+  Paso 3: semana13_egc/03_que_paso.py
+  Compara las predicciones del EGC con el PIB real del DANE (Cuadros 1, 2 y 3, 2022-2024)
+  y el IPC mensual de Alimentos y Electricidad, guarda datos/comparacion_nino_modelo_datos.csv
+  y genera las graficas del documento en la carpeta figuras/.
